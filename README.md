@@ -14,10 +14,31 @@ AgML aspires to
 
 The objective of AgML Crop Yield Forecasting task is to create a benchmark to compare models for crop yield forecasting
 across countries and crops. The models and forecasts can be used for food security planning or famine early warning. The
-benchmark is called CY-Bench (crop yield benchmark).
+benchmark is called CY-Bench (crop yield benchmark). This repository contains the dataset, the data-preparation code,
+and the reference benchmark runners. The published dataset description is
+[Kallenberg et al., Earth System Science Data, 2026](https://doi.org/10.5194/essd-18-3997-2026).
+
+### Analysis of modeling paradigms
+
+A separate study compares five modeling paradigms on CY-Bench: statistical baselines, an affine-calibrated LPJmL
+process-based baseline, feature-engineered machine learning, deep sequence models, and tabular foundation models.
+
+> **Benchmarking the State of AI for Crop Yield Forecasting: A Global Assessment Across Modeling Paradigms**  
+> Michiel Kallenberg, Philip Janz, Christoph Jörges, Vageesh Saxena, Pratishtha Poudel, Mohammed Musthafa Rafi, and Ioannis N. Athanasiadis  
+> Preprint: [arXiv:2611.19330](https://arxiv.org/abs/2611.19330)
+
+Modeling code: [WUR-AI/AgML-CY-Bench-Modeling](https://github.com/WUR-AI/AgML-CY-Bench-Modeling).
+Interactive results: [wur-ai.github.io/AgML-CY-Bench-dashboard](https://wur-ai.github.io/AgML-CY-Bench-dashboard/).
+
+The country-level comparison in that study is retrospective. For each country, the lowest test-period NRMSE among
+data-driven models is compared with the lowest among traditional baselines (Trend, Average, or affine-calibrated
+LPJmL). Data-driven models reduce NRMSE in 64% of maize countries and 70% of wheat countries (median reductions 4.4%
+and 6.0%). The arXiv v1 abstract still reports the earlier variance-matched figures (72%, 78%, 8.8%, and 11.9%); the
+modeling repository README has the affine-calibration results.
 
 ### Table of contents
 
+* [Analysis of modeling paradigms](#analysis-of-modeling-paradigms)
 * [Overview](#overview)
 * [Getting started](#getting-started)
 * [Running the full benchmark](#running-the-full-benchmark)
@@ -193,7 +214,9 @@ distributed cluster. The larger countries took approximately 18 hours to complet
 If run sequentially in a single capable GPU, the whole benchmark should take 50-60 hours to complete.
 
 ### Leaderboard
-See [tables inside results_baselines](results_baselines/tables/)
+See [tables inside results_baselines](results_baselines/tables/) for the reference baselines shipped with this
+repository. The cross-paradigm comparison is reported in the [analysis preprint](https://arxiv.org/abs/2611.19330)
+and on the [dashboard](https://wur-ai.github.io/AgML-CY-Bench-dashboard/).
 
 #### Data sources
 
@@ -218,7 +241,32 @@ production / harvest_area)
 
 ### How to cite
 
-Please cite CY-bench as follows:
+Cite the dataset paper when using CY-Bench:
+
+<pre>
+@article{kallenberg2026cybench,
+  author       = {Kallenberg, Michiel and Paudel, Dilli and Ofori-Ampofo, Stella and
+                  Baja, Hilmy and van Bree, Ron and Potze, Aike and Poudel, Pratishtha and
+                  Saleh, Abdelrahman and Anderson, Weston and von Bloh, Malte and
+                  Castellano, Andres and Ennaji, Oumnia and Hamed, Raed and Laudien, Rahel and
+                  Lee, Donghoon and Luna, Inti and Masiliūnas, Dainius and Meroni, Michele and
+                  Mutuku, Janet Mumo and Mkuhlani, Siyabusa and Richetti, Jonathan and
+                  Ruane, Alex C. and Sahajpal, Ritvik and Shuai, Guanyuan and
+                  Sitokonstantinou, Vasileios and de Souza Noia Junior, Rogerio and
+                  Srivastava, Amit Kumar and Strong, Robert and Sweet, Lily-belle and
+                  Vojnović, Petar and de Wit, Allard and Zachow, Maximilian and
+                  Athanasiadis, Ioannis N.},
+  title        = {{CY-Bench}: a comprehensive benchmark dataset for sub-national crop yield forecasting},
+  journal      = {Earth System Science Data},
+  volume       = {18},
+  number       = {6},
+  pages        = {3997--4018},
+  year         = {2026},
+  doi          = {10.5194/essd-18-3997-2026},
+}
+</pre>
+
+The data files are archived on Zenodo. Please cite that record when referring to a specific dataset version:
 
 <pre>
 @dataset{kallenberg_etal2026,
@@ -261,6 +309,23 @@ Please cite CY-bench as follows:
   publisher    = {AgML (https://www.agml.org/)},
   version      = {1.0},
   doi          = {10.5281/zenodo.11502142},
+}
+</pre>
+
+Cite the modeling-paradigm analysis as:
+
+<pre>
+@misc{kallenberg2026aiyield,
+  author        = {Kallenberg, Michiel and Janz, Philip and Jörges, Christoph and
+                   Saxena, Vageesh and Poudel, Pratishtha and Rafi, Mohammed Musthafa and
+                   Athanasiadis, Ioannis N.},
+  title         = {Benchmarking the State of {AI} for Crop Yield Forecasting:
+                   A Global Assessment Across Modeling Paradigms},
+  year          = {2026},
+  eprint        = {2611.19330},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2611.19330},
 }
 </pre>
 
