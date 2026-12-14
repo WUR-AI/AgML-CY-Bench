@@ -194,7 +194,7 @@ print(df_metrics.groupby("model").agg({ m : "mean" for m in metrics }))
 
 ```
 
-Compare the results (values of metrics for the specified dataset) with [the baseline results](results_baselines/tables/) for the same dataset.
+Compare the results with the modeling-paradigm analysis: the [preprint](https://arxiv.org/abs/2611.19330), the [dashboard](https://wur-ai.github.io/AgML-CY-Bench-dashboard/), and the [modeling repository](https://github.com/WUR-AI/AgML-CY-Bench-Modeling). The earlier baseline tables are no longer in this repository.
 
 #### Reproducing the baseline results
 The baseline results were produced in the following test environment:
@@ -214,9 +214,10 @@ distributed cluster. The larger countries took approximately 18 hours to complet
 If run sequentially in a single capable GPU, the whole benchmark should take 50-60 hours to complete.
 
 ### Leaderboard
-See [tables inside results_baselines](results_baselines/tables/) for the reference baselines shipped with this
-repository. The cross-paradigm comparison is reported in the [analysis preprint](https://arxiv.org/abs/2611.19330)
-and on the [dashboard](https://wur-ai.github.io/AgML-CY-Bench-dashboard/).
+The initial result tables and boxplots that used to be stored in this repository have been removed. Current
+cross-paradigm results are in the [analysis preprint](https://arxiv.org/abs/2611.19330), the
+[modeling repository](https://github.com/WUR-AI/AgML-CY-Bench-Modeling), and the
+[dashboard](https://wur-ai.github.io/AgML-CY-Bench-dashboard/).
 
 #### Data sources
 

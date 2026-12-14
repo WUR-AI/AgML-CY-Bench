@@ -3,7 +3,7 @@
 There are three ways to contribute to the AgML CY-Bench.
 1. [Contribute to data documentation and preparation](data_preparation/CONTRIBUTING.md). You could help improve the data cards or descriptions. Similarly, you could check whether the data cards and data preparation notebooks sufficiently capture the steps to access, download and prepare data for inclusion in CY-Bench. If the information is inaccurate or irreproducible, please create issues and, if possible, fix them.
 2. Contribute to code and documentation of the python package. You could run the benchmark using CY-Bench data and create issues for any unexpected errors or results and, if possible, fix them. Similarly, you could help with improving documentation.
-3. Contribute models. We are still working on putting the leaderboard in GitHub. In the meantime, you can run the benchmark on your own and add models that outperform the baselines. When you have such models tested and ready to be included in CY-Bench, we would appreciate your contributions.
+3. Contribute models. Published results now live with the modeling-paradigm analysis ([preprint](https://arxiv.org/abs/2611.19330), [dashboard](https://wur-ai.github.io/AgML-CY-Bench-dashboard/)). You can still run the benchmark in this repository and propose models that improve on its baselines. When you have such models tested and ready to be included in CY-Bench, we would appreciate your contributions.
 
 ## Join the AgML team
 If you have not yet joined the AgML team, please send an email to agml+join@mail.agml.org.
