@@ -18,31 +18,11 @@ benchmark is called CY-Bench (crop yield benchmark). This repository contains th
 and the reference benchmark runners. The published dataset description is
 [Kallenberg et al., Earth System Science Data, 2026](https://doi.org/10.5194/essd-18-3997-2026).
 
-### Analysis of modeling paradigms
-
-A separate study compares five modeling paradigms on CY-Bench: statistical baselines, an affine-calibrated LPJmL
-process-based baseline, feature-engineered machine learning, deep sequence models, and tabular foundation models.
-
-> **Benchmarking the State of AI for Crop Yield Forecasting: A Global Assessment Across Modeling Paradigms**  
-> Michiel Kallenberg, Philip Janz, Christoph Jörges, Vageesh Saxena, Pratishtha Poudel, Mohammed Musthafa Rafi, and Ioannis N. Athanasiadis  
-> Preprint: [arXiv:2611.19330](https://arxiv.org/abs/2611.19330)
-
-Modeling code: [WUR-AI/AgML-CY-Bench-Modeling](https://github.com/WUR-AI/AgML-CY-Bench-Modeling).
-Interactive results: [wur-ai.github.io/AgML-CY-Bench-dashboard](https://wur-ai.github.io/AgML-CY-Bench-dashboard/).
-
-The country-level comparison in that study is retrospective. For each country, the lowest test-period NRMSE among
-data-driven models is compared with the lowest among traditional baselines (Trend, Average, or affine-calibrated
-LPJmL). Data-driven models reduce NRMSE in 64% of maize countries and 70% of wheat countries (median reductions 4.4%
-and 6.0%). The arXiv v1 abstract still reports the earlier variance-matched figures (72%, 78%, 8.8%, and 11.9%); the
-modeling repository README has the affine-calibration results.
-
 ### Table of contents
 
-* [Analysis of modeling paradigms](#analysis-of-modeling-paradigms)
 * [Overview](#overview)
 * [Getting started](#getting-started)
-* [Running the full benchmark](#running-the-full-benchmark)
-* [Leaderboard](#leaderboard)
+* [Analysis of modeling paradigms](#analysis-of-modeling-paradigms)
 * [How to cite](#how-to-cite)
 * [How to contribute](#how-to-contribute)
 
@@ -193,31 +173,21 @@ df_metrics = result["df_metrics"].reset_index()
 print(df_metrics.groupby("model").agg({ m : "mean" for m in metrics }))
 
 ```
+### Analysis of modeling paradigms
+
+A separate study compares five modeling paradigms on CY-Bench: statistical baselines, an affine-calibrated LPJmL
+process-based baseline, feature-engineered machine learning, deep sequence models, and tabular foundation models.
+
+> **Benchmarking the State of AI for Crop Yield Forecasting: A Global Assessment Across Modeling Paradigms**  
+> Michiel Kallenberg, Philip Janz, Christoph Jörges, Vageesh Saxena, Pratishtha Poudel, Mohammed Musthafa Rafi, and Ioannis N. Athanasiadis  
+> Preprint: [arXiv:2611.19330](https://arxiv.org/abs/2611.19330)
+
+Modeling code: [WUR-AI/AgML-CY-Bench-Modeling](https://github.com/WUR-AI/AgML-CY-Bench-Modeling).
+Interactive results: [wur-ai.github.io/AgML-CY-Bench-dashboard](https://wur-ai.github.io/AgML-CY-Bench-dashboard/).
+
+
 
 Compare the results with the modeling-paradigm analysis: the [preprint](https://arxiv.org/abs/2611.19330), the [dashboard](https://wur-ai.github.io/AgML-CY-Bench-dashboard/), and the [modeling repository](https://github.com/WUR-AI/AgML-CY-Bench-Modeling). The earlier baseline tables are no longer in this repository.
-
-#### Reproducing the baseline results
-The baseline results were produced in the following test environment:
-
-```
-Operating system: Ubuntu 18.04
-CPU: Intel Xeon Gold 6448Y (32 Cores)
-memory (RAM): 256GB
-disk storage: 2TB
-GPU: NVIDIA RTX A6000
-```
-
-**Benchmark run time**
-
-During the benchmark run with the baseline models, several countries were run in parallel, each in a GPU in a
-distributed cluster. The larger countries took approximately 18 hours to complete.
-If run sequentially in a single capable GPU, the whole benchmark should take 50-60 hours to complete.
-
-### Leaderboard
-The initial result tables and boxplots that used to be stored in this repository have been removed. Current
-cross-paradigm results are in the [analysis preprint](https://arxiv.org/abs/2611.19330), the
-[modeling repository](https://github.com/WUR-AI/AgML-CY-Bench-Modeling), and the
-[dashboard](https://wur-ai.github.io/AgML-CY-Bench-dashboard/).
 
 #### Data sources
 
